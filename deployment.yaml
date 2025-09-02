@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: xops-app
+  labels:
+    app: xops-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: xops-app
+  template:
+    metadata:
+      labels:
+        app: xops-app
+    spec:
+      containers:
+      - name: xops-app
+        image: sidikkaa2004/my-html-app:latest   # workflow will replace this line with the new sha tag
+        ports:
+        - containerPort: 80
+        imagePullPolicy: IfNotPresent
